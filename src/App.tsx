@@ -10,6 +10,7 @@ import {
   GlassWater, ChevronLeft, Play
 } from "lucide-react";
 import { useRef, useState, useEffect, useMemo, useCallback } from "react";
+import { ChristmasEntrance } from "./components/ChristmasEntrance";
 
 // ==================== ДАННИ ====================
 const hallImages = {
@@ -481,6 +482,7 @@ export default function App() {
 
   return (
     <div ref={containerRef} className="relative bg-jazz-black selection:bg-jazz-gold selection:text-jazz-black min-h-screen">
+      <ChristmasEntrance />
       {/* Navbar */}
       <nav className={`fixed top-0 left-0 w-full z-[80] flex justify-between items-center px-6 md:px-16 py-6 transition-all duration-500 ${scrolled ? "backdrop-blur-md border-b border-white/5 bg-jazz-black/50" : "bg-transparent border-transparent"}`}>
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-4 md:gap-6 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
