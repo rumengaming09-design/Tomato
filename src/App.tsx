@@ -404,22 +404,8 @@ export default function App() {
   const [selectedHall, setSelectedHall] = useState<"main" | "garden" | "bar">("main");
   const [hallIndex, setHallIndex] = useState<Record<string, number>>({ main: 0, garden: 0, bar: 0 });
   const [heroIndex, setHeroIndex] = useState(0);
-  const [isVacationNoticeVisible, setIsVacationNoticeVisible] = useState(false);
 
   const t = useMemo(() => LANGUAGES[lang], [lang]);
-
-  useEffect(() => {
-    let hideTimer: ReturnType<typeof window.setTimeout> | undefined;
-    const showTimer = window.setTimeout(() => {
-      setIsVacationNoticeVisible(true);
-      hideTimer = window.setTimeout(() => setIsVacationNoticeVisible(false), 7000);
-    }, 500);
-
-    return () => {
-      window.clearTimeout(showTimer);
-      if (hideTimer) window.clearTimeout(hideTimer);
-    };
-  }, []);
 
   useEffect(() => {
     const isBulgarian = lang === "BG";
@@ -510,33 +496,6 @@ export default function App() {
           </button>
         </div>
       </nav>
-
-      <AnimatePresence>
-        {isVacationNoticeVisible && (
-          <motion.div
-            initial={{ opacity: 0, y: -24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="fixed top-[5.75rem] left-4 right-4 z-[90] flex justify-center pointer-events-none md:top-28"
-            role="status"
-            aria-live="polite"
-          >
-            <div className="relative flex max-w-[43rem] items-center gap-3 overflow-hidden rounded-[1.4rem_0.3rem_1.4rem_0.3rem] border border-[#ffe6a3] bg-jazz-gold px-4 py-3.5 text-center shadow-[0_16px_45px_rgba(212,169,84,0.45)] backdrop-blur-md md:gap-4 md:px-7 md:py-4">
-              <span aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 border-l border-t border-jazz-black/70" />
-              <span aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 h-3.5 w-3.5 border-r border-t border-jazz-black/70" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-jazz-black/70" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-jazz-black/70" />
-              <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-jazz-black/65" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-jazz-black/65" />
-              <Calendar size={20} className="relative shrink-0 text-jazz-black" aria-hidden="true" />
-              <p className="relative text-sm font-black uppercase tracking-[0.1em] text-jazz-black md:text-[15px] md:tracking-[0.14em]">
-                Ресторантът излиза в отпуска от 24 август до 2 септември включително.
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Menu Overlay - ПРОМЕНЕНА ПОДРЕДБАТА! "Частни Събития" е втори */}
       <AnimatePresence mode="wait">
@@ -807,7 +766,7 @@ export default function App() {
             <h2 className="text-4xl md:text-8xl font-serif text-white tracking-tighter leading-[0.9] mb-12 italic">{t.visitHeader.split(" ").slice(0, 2).join(" ")} <br /> {t.visitHeader.split(" ").slice(2).join(" ")}</h2>
             <div className="flex flex-col md:flex-row gap-12 md:gap-20 justify-center items-center mb-16 px-4">
               <div className="flex flex-col items-center gap-4"><MapPin className="text-jazz-gold/60" size={32} /><div className="space-y-2"><p className="text-jazz-gold text-[9px] uppercase tracking-[0.3em] font-bold opacity-60">{t.addressLabel}</p><p className="text-xl font-serif italic text-jazz-cream/80 leading-tight">{t.addressValue}</p></div></div>
-              <div className="flex flex-col items-center gap-4 text-center"><Clock className="text-jazz-gold/60" size={32} /><div className="space-y-2"><p className="text-jazz-gold text-[9px] uppercase tracking-[0.3em] font-bold opacity-60">{t.workingHoursTitle}</p><div className="text-sm md:text-base font-serif italic text-jazz-cream/80 leading-relaxed uppercase tracking-widest"><p>{t.workingHoursWeek}</p><p>{t.workingHoursThuFri}</p><p>{t.workingHoursSat}</p><p>{t.workingHoursSun}</p></div><p className="text-[10px] uppercase tracking-[0.2em] font-bold text-jazz-gold/90 mt-2">{t.summerHoursAnnouncement}</p></div></div>
+              <div className="flex flex-col items-center gap-4 text-center"><Clock className="text-jazz-gold/60" size={32} /><div className="space-y-2"><p className="text-jazz-gold text-[9px] uppercase tracking-[0.3em] font-bold opacity-60">{t.workingHoursTitle}</p><div className="text-sm md:text-base font-serif italic text-jazz-cream/80 leading-relaxed uppercase tracking-widest"><p>{t.workingHoursWeek}</p><p>{t.workingHoursThuFri}</p><p>{t.workingHoursSat}</p><p>{t.workingHoursSun}</p></div></div></div>
               <div className="flex flex-col items-center gap-4"><Phone className="text-jazz-gold/60" size={32} /><div className="space-y-2"><p className="text-jazz-gold text-[9px] uppercase tracking-[0.3em] font-bold opacity-60">{t.resLabel}</p><a href="tel:+359896370777" className="text-xl font-serif italic text-jazz-cream/80 leading-tight hover:text-jazz-gold transition-colors">089 637 0777</a></div></div>
             </div>
             <a href="https://www.google.com/maps/dir/?api=1&destination=ul.+Yoakim+Gruev+21,+4000+Plovdiv" target="_blank" rel="noopener noreferrer" className="inline-block px-8 md:px-12 py-5 border border-jazz-gold/30 text-jazz-gold text-[10px] uppercase tracking-[0.4em] font-black hover:bg-jazz-gold hover:text-jazz-black transition-all duration-500 shadow-xl">{t.directions}</a>
