@@ -51,8 +51,8 @@
 /* Tomato Christmas entrance: an elegant hanging decoration that complements the jazz-gold identity. */
 .tomato-christmas-entrance { position: fixed; inset: 0; z-index: 115; pointer-events: none; overflow: hidden; }
 .tomato-christmas-wash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 8%, rgba(197,160,89,.2), transparent 28%), linear-gradient(180deg, rgba(17,8,6,.12), transparent 35%); animation: tomato-christmas-wash-in 2s ease-out forwards; }
-.tomato-christmas-garland { position: absolute; top: 0; left: 0; right: 0; height: 126px; z-index: 6; filter: drop-shadow(0 8px 9px rgba(0,0,0,.45)); }
-.tomato-christmas-wire { position: absolute; inset: 0; width: 100%; height: 108px; overflow: visible; }
+.tomato-christmas-garland { position: absolute; top: 0; left: 0; right: 0; height: 154px; z-index: 6; filter: drop-shadow(0 8px 9px rgba(0,0,0,.45)); }
+.tomato-christmas-wire { position: absolute; inset: 0; width: 100%; height: 142px; overflow: visible; }
 .tomato-christmas-wire path { fill: none; stroke: rgba(66,49,31,.98); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .tomato-christmas-bulb { position: absolute; width: 10px; height: 17px; border-radius: 50% 50% 44% 44%; background: var(--bulb-color); box-shadow: 0 0 9px var(--bulb-color), 0 0 24px color-mix(in srgb, var(--bulb-color) 62%, transparent); animation: tomato-bulb-glow 2.35s ease-in-out infinite; animation-delay: var(--bulb-delay); }
 .tomato-christmas-bulb::before { content: ''; position: absolute; left: 3px; top: -8px; width: 4px; height: 9px; border-radius: 3px 3px 0 0; background: #443927; }
@@ -62,16 +62,16 @@
 .tomato-christmas-ribbon-right { right: 12%; transform: rotate(-9deg) scaleX(-1); }
 .tomato-christmas-snow { position: absolute; inset: 0; z-index: 3; opacity: .72; }
 .tomato-christmas-flake { position: absolute; top: -20px; display: block; border-radius: 50%; background: #eee5d7; box-shadow: 0 0 9px rgba(238,229,215,.95); animation: tomato-snow-fall linear infinite; }
-.tomato-santa-flight { position: absolute; z-index: 8; top: 112px; left: 0; width: 560px; height: 245px; opacity: 0; transform: translateX(-640px) translateY(45px) rotate(-4deg); }
+.tomato-santa-flight { position: absolute; z-index: 8; top: 150px; left: 50%; margin-left: -380px; width: 760px; height: 330px; opacity: 0; transform: translateX(-900px) translateY(45px) rotate(-4deg); }
 .tomato-christmas-entrance.is-open .tomato-santa-flight { opacity: 1; animation: tomato-santa-across 9.6s cubic-bezier(.14,.62,.24,1) .38s both; }
-.tomato-santa-svg { width: 560px; height: 245px; overflow: visible; filter: drop-shadow(0 20px 14px rgba(0,0,0,.5)); }
+.tomato-santa-svg { width: 760px; height: 330px; overflow: visible; filter: drop-shadow(0 20px 14px rgba(0,0,0,.5)); }
 .tomato-santa-rein { fill: none; stroke: rgba(245,235,215,.86); stroke-width: 3; stroke-dasharray: 2 13; stroke-linecap: round; animation: tomato-rein-shimmer 1.3s linear infinite; }
-.tomato-santa-caption { position: absolute; top: 214px; left: 230px; color: #e6bb58; font-family: var(--font-serif); font-size: 14px; letter-spacing: .2em; text-shadow: 0 2px 10px rgba(0,0,0,.7); white-space: nowrap; }
-@keyframes tomato-santa-across { 0% { transform: translateX(-640px) translateY(45px) rotate(-4deg) scale(.8); } 15% { transform: translateX(5vw) translateY(0) rotate(2deg) scale(1); } 67% { transform: translateX(63vw) translateY(-20px) rotate(-2deg) scale(1.03); } 100% { transform: translateX(116vw) translateY(-52px) rotate(4deg) scale(.74); opacity: 0; } }
+.tomato-santa-caption { position: absolute; top: 286px; left: 305px; padding: 9px 18px; border: 1px solid rgba(230,187,88,.45); background: rgba(10,10,10,.7); color: #f0cf78; font-family: var(--font-serif); font-size: 15px; letter-spacing: .2em; text-shadow: 0 2px 10px rgba(0,0,0,.7); white-space: nowrap; }
+@keyframes tomato-santa-across { 0% { transform: translateX(-900px) translateY(45px) rotate(-4deg) scale(.86); } 15% { transform: translateX(-34vw) translateY(0) rotate(2deg) scale(1); } 67% { transform: translateX(8vw) translateY(-20px) rotate(-2deg) scale(1.03); } 100% { transform: translateX(900px) translateY(-52px) rotate(4deg) scale(.8); opacity: 0; } }
 @keyframes tomato-bulb-glow { 0%,100% { opacity: .64; transform: translateY(0) scale(.9); } 50% { opacity: 1; transform: translateY(2px) scale(1.14); } }
 @keyframes tomato-snow-fall { 0% { transform: translate3d(0,-24px,0) rotate(0); } 50% { transform: translate3d(var(--snow-drift),52vh,0) rotate(180deg); } 100% { transform: translate3d(calc(var(--snow-drift) * -.45),108vh,0) rotate(360deg); } }
 @keyframes tomato-rein-shimmer { to { stroke-dashoffset: -30; } }
 @keyframes tomato-christmas-wash-in { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: .2; } }
-@media (max-width: 640px) { .tomato-christmas-garland { height: 92px; transform: scaleX(1.23); transform-origin: top center; } .tomato-christmas-bulb { width: 7px; height: 12px; } .tomato-christmas-ribbon { display: none; } .tomato-santa-flight { top: 106px; transform-origin: top left; } .tomato-christmas-entrance.is-open .tomato-santa-flight { animation-name: tomato-santa-across-mobile; } }
-@keyframes tomato-santa-across-mobile { 0% { transform: translateX(-660px) translateY(20px) rotate(-4deg) scale(.55); } 18% { transform: translateX(2vw) translateY(0) rotate(2deg) scale(.65); } 70% { transform: translateX(60vw) translateY(-12px) rotate(-2deg) scale(.65); } 100% { transform: translateX(120vw) translateY(-28px) rotate(4deg) scale(.5); opacity: 0; } }
+@media (max-width: 640px) { .tomato-christmas-garland { height: 116px; transform: scaleX(1.23); transform-origin: top center; } .tomato-christmas-bulb { width: 7px; height: 12px; } .tomato-christmas-ribbon { display: none; } .tomato-santa-flight { top: 156px; left: 50%; margin-left: -240px; width: 480px; height: 210px; transform-origin: top left; } .tomato-santa-svg { width: 480px; height: 210px; } .tomato-santa-caption { top: 184px; left: 185px; font-size: 10px; padding: 6px 10px; } .tomato-christmas-entrance.is-open .tomato-santa-flight { animation-name: tomato-santa-across-mobile; } }
+@keyframes tomato-santa-across-mobile { 0% { transform: translateX(-620px) translateY(20px) rotate(-4deg) scale(.72); } 18% { transform: translateX(-42vw) translateY(0) rotate(2deg) scale(.82); } 70% { transform: translateX(5vw) translateY(-12px) rotate(-2deg) scale(.82); } 100% { transform: translateX(620px) translateY(-28px) rotate(4deg) scale(.64); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tomato-christmas-entrance { display: none; } }
